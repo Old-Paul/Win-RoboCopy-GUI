@@ -1,9 +1,16 @@
+html {
+  background: #1e1f22;
+}
+
 body {
   font-family: Segoe UI, Arial, sans-serif;
   background: #1e1f22;
   color: #e8e8e8;
   margin: 0;
   padding: 20px;
+  box-sizing: border-box;
+  min-height: 100vh;
+  border: 2px solid #5a6b8c;
 }
 
 h1 {

@@ -3,7 +3,9 @@ const path = require('path');
 const fs = require('fs');
 const { spawn } = require('child_process');
 
-const profilesPath = path.join(__dirname, 'profiles.json');
+function getProfilesPath() {
+  return path.join(app.getPath('userData'), 'profiles.json');
+}
 
 let mainWindow;
 let currentChild = null;
@@ -39,7 +41,7 @@ ipcMain.handle('choose-folder', async () => {
 
 ipcMain.handle('load-profiles', async () => {
   try {
-    const raw = fs.readFileSync(profilesPath, 'utf8');
+    const raw = fs.readFileSync(getProfilesPath(), 'utf8');
     return JSON.parse(raw);
   } catch (err) {
     return [];
@@ -47,7 +49,8 @@ ipcMain.handle('load-profiles', async () => {
 });
 
 ipcMain.handle('save-profiles', async (_event, profiles) => {
-  fs.writeFileSync(profilesPath, JSON.stringify(profiles, null, 2), 'utf8');
+  fs.mkdirSync(app.getPath('userData'), { recursive: true });
+  fs.writeFileSync(getProfilesPath(), JSON.stringify(profiles, null, 2), 'utf8');
   return true;
 });
 
