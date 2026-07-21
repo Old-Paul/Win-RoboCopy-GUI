@@ -92,6 +92,13 @@ function renderProfiles() {
   });
 }
 
+function formatElapsed(ms) {
+  const totalSeconds = Math.round(ms / 1000);
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
+  return minutes > 0 ? `${minutes}m ${seconds}s` : `${seconds}s`;
+}
+
 function escapeHtml(str) {
   const div = document.createElement('div');
   div.textContent = str;
@@ -157,6 +164,7 @@ window.api.onQueueEvent((data) => {
     progressBar.style.width = data.failed ? progressBar.style.width : '100%';
     const line = document.createElement('div');
     const s = data.summary;
+    const elapsed = typeof data.elapsedMs === 'number' ? formatElapsed(data.elapsedMs) : null;
     let text;
     if (data.stopped) {
       text = `Stopped: ${currentJobLabel.textContent}`;
@@ -167,8 +175,17 @@ window.api.onQueueEvent((data) => {
     } else {
       text = `Done: ${currentJobLabel.textContent}`;
     }
+    if (elapsed) text += ` (${elapsed})`;
     line.className = 'result-line ' + (data.failed || data.stopped ? 'failed' : 'ok');
-    line.textContent = text;
+    if (!data.failed && !data.stopped) {
+      const badge = document.createElement('span');
+      badge.className = 'done-badge';
+      badge.textContent = 'DONE';
+      line.appendChild(badge);
+    }
+    const textSpan = document.createElement('span');
+    textSpan.textContent = text;
+    line.appendChild(textSpan);
     resultsEl.appendChild(line);
   } else if (data.type === 'queue-halted') {
     currentJobLabel.textContent = data.stopped ? 'Stopped by user.' : 'Halted due to failure.';

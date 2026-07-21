@@ -80,6 +80,8 @@ function runOneJob(job, jobIndex, jobCount) {
   return new Promise(async (resolve) => {
     if (stopRequested) return resolve({ stopped: true });
 
+    const startTime = Date.now();
+
     send('queue-event', {
       type: 'job-start',
       jobIndex, jobCount,
@@ -120,12 +122,13 @@ function runOneJob(job, jobIndex, jobCount) {
 
     child.on('close', (code) => {
       currentChild = null;
-      const dirsMatch = output.match(/Dirs\s*:\s*(\d+)\s+(\d+)\s+(\d+)/i);
-      const filesMatch = output.match(/Files\s*:\s*(\d+)\s+(\d+)\s+(\d+)/i);
+      const elapsedMs = Date.now() - startTime;
+      const filesMatch = output.match(/Files\s*:\s*([\d,]+)\s+([\d,]+)\s+([\d,]+)/i);
+      const toNum = (s) => parseInt(s.replace(/,/g, ''), 10);
       const summary = {
-        totalFiles: filesMatch ? parseInt(filesMatch[1], 10) : total,
-        copiedFiles: filesMatch ? parseInt(filesMatch[2], 10) : null,
-        skippedFiles: filesMatch ? parseInt(filesMatch[3], 10) : null
+        totalFiles: filesMatch ? toNum(filesMatch[1]) : total,
+        copiedFiles: filesMatch ? toNum(filesMatch[2]) : null,
+        skippedFiles: filesMatch ? toNum(filesMatch[3]) : null
       };
       // robocopy exit codes 0-7 are success/informational; 8+ indicates failure
       const failed = code >= 8;
@@ -135,15 +138,17 @@ function runOneJob(job, jobIndex, jobCount) {
         code,
         failed,
         stopped: stopRequested,
-        summary
+        summary,
+        elapsedMs
       });
-      resolve({ stopped: stopRequested, failed, summary });
+      resolve({ stopped: stopRequested, failed, summary, elapsedMs });
     });
 
     child.on('error', () => {
       currentChild = null;
-      send('queue-event', { type: 'job-done', jobIndex, code: -1, failed: true, stopped: stopRequested, summary: null });
-      resolve({ stopped: stopRequested, failed: true, summary: null });
+      const elapsedMs = Date.now() - startTime;
+      send('queue-event', { type: 'job-done', jobIndex, code: -1, failed: true, stopped: stopRequested, summary: null, elapsedMs });
+      resolve({ stopped: stopRequested, failed: true, summary: null, elapsedMs });
     });
   });
 }

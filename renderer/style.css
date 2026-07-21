@@ -148,7 +148,7 @@ button:disabled {
 .progress-fill {
   height: 100%;
   width: 0%;
-  background: #2f6fed;
+  background: #ff8c00;
   transition: width 0.2s ease;
 }
 
@@ -179,4 +179,24 @@ button:disabled {
 
 .result-line.ok {
   border-color: #2f6fed;
+}
+
+.done-badge {
+  display: inline-block;
+  background: #22c55e;
+  color: #0a1f0f;
+  font-weight: bold;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  padding: 2px 8px;
+  border-radius: 3px;
+  margin-right: 8px;
+}
+
+footer {
+  text-align: center;
+  font-size: 11px;
+  color: #777;
+  margin-top: 10px;
+  padding-bottom: 6px;
 }
