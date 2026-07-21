@@ -1,0 +1,175 @@
+body {
+  font-family: Segoe UI, Arial, sans-serif;
+  background: #1e1f22;
+  color: #e8e8e8;
+  margin: 0;
+  padding: 20px;
+}
+
+h1 {
+  font-size: 20px;
+  margin: 0 0 16px 0;
+}
+
+h2 {
+  font-size: 15px;
+  margin: 0 0 10px 0;
+  color: #9fd0ff;
+}
+
+.panel {
+  background: #2a2b2e;
+  border: 1px solid #3a3b3e;
+  border-radius: 6px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.row label {
+  width: 90px;
+  flex-shrink: 0;
+  font-size: 13px;
+  color: #b8b8b8;
+}
+
+input[type="text"] {
+  flex: 1;
+  background: #1c1d1f;
+  border: 1px solid #444;
+  color: #e8e8e8;
+  padding: 6px 8px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+button {
+  background: #3a3b3e;
+  color: #e8e8e8;
+  border: 1px solid #4a4b4e;
+  border-radius: 4px;
+  padding: 6px 12px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #46474a;
+}
+
+button.primary {
+  background: #2f6fed;
+  border-color: #2f6fed;
+}
+
+button.primary:hover {
+  background: #3a7bff;
+}
+
+button.danger {
+  background: #a83232;
+  border-color: #a83232;
+}
+
+button.danger:hover {
+  background: #c23c3c;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.profile-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.profile-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #1c1d1f;
+  border: 1px solid #333;
+  border-radius: 4px;
+  padding: 8px 10px;
+}
+
+.profile-row .info {
+  flex: 1;
+}
+
+.profile-row .name {
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.profile-row .paths {
+  font-size: 11px;
+  color: #999;
+}
+
+.profile-empty {
+  color: #888;
+  font-size: 13px;
+  font-style: italic;
+}
+
+.job-label {
+  font-size: 13px;
+  margin-bottom: 8px;
+  color: #ccc;
+}
+
+.progress-track {
+  width: 100%;
+  height: 18px;
+  background: #1c1d1f;
+  border: 1px solid #444;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: #2f6fed;
+  transition: width 0.2s ease;
+}
+
+.progress-text {
+  font-size: 12px;
+  color: #999;
+  margin-top: 6px;
+}
+
+.results {
+  font-size: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.result-line {
+  background: #1c1d1f;
+  border: 1px solid #333;
+  border-radius: 4px;
+  padding: 8px 10px;
+}
+
+.result-line.failed {
+  border-color: #a83232;
+  color: #ff9d9d;
+}
+
+.result-line.ok {
+  border-color: #2f6fed;
+}

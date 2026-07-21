@@ -1,0 +1,5 @@
+node_modules/
+profiles.json
+dist/win-unpacked/
+*.blockmap
+builder-debug.yml

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Robocopy GUI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Robocopy Backup Tool</h1>
+
+  <section class="panel">
+    <h2>Job</h2>
+    <div class="row">
+      <label>Source</label>
+      <input type="text" id="sourcePath" readonly placeholder="Choose a source folder...">
+      <button id="browseSource">Browse...</button>
+    </div>
+    <div class="row">
+      <label>Destination</label>
+      <input type="text" id="destPath" readonly placeholder="Choose a destination folder...">
+      <button id="browseDest">Browse...</button>
+    </div>
+    <div class="row">
+      <label>Profile name</label>
+      <input type="text" id="profileName" placeholder="e.g. Green USB - Claude">
+      <button id="saveProfile">Save Profile</button>
+    </div>
+    <div class="row">
+      <button id="runSingle" class="primary">Run This Job</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Saved Profiles</h2>
+    <div id="profileList" class="profile-list"></div>
+    <div class="row">
+      <button id="runQueue" class="primary">Run Checked in Sequence</button>
+      <button id="stopQueue" class="danger">Stop</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Progress</h2>
+    <div id="currentJobLabel" class="job-label">Idle</div>
+    <div class="progress-track">
+      <div id="progressBar" class="progress-fill"></div>
+    </div>
+    <div id="progressText" class="progress-text"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Results</h2>
+    <div id="results" class="results"></div>
+  </section>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
