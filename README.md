@@ -32,3 +32,9 @@ or double-click `Run RobocopyGUI.bat`.
 ## License
 
 GPL-3.0 — see [LICENSE](LICENSE).
+
+A Windows compiled installer is available on my web site. Assembled with C++
+
+
+https://webgoodies.site/index.php/robocopy-gui
+
